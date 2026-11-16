@@ -1,0 +1,48 @@
+{
+  "memo_id": "5c10518d-a10e-4c45-9b6c-adf0dbc730e3",
+  "created_at": "2026-11-15T07:37:46.497Z",
+  "contract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "chain": "base-sepolia",
+  "chain_id": 84532,
+  "verdict": "LIST",
+  "score": 100,
+  "signals": [],
+  "deterministic": {
+    "verified": true,
+    "exact_match": true,
+    "contract_name": null,
+    "is_proxy": false,
+    "implementation": null,
+    "owner": "0xaB7Dbf0Fc9d32349c484419073098DcD52C14798",
+    "paused": false,
+    "total_supply": 89332073110742420
+  },
+  "evidence": [
+    {
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "status": "skipped",
+      "result": null,
+      "cost_usd": 0,
+      "reason": "Intent ONCHAIN_METRIC_VERIFY_GENERAL: required param \"chain\" only serves: ethereum, polygon, arbitrum — this contract is on base-sepolia, so a reading would come from the wrong chain — intent skipped, nothing bought."
+    },
+    {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "status": "skipped",
+      "result": null,
+      "cost_usd": 0,
+      "reason": "Intent SANCTIONS_SCREENING_MATCH_GENERAL: required param \"name\" requires a person or entity name; the desk vets contract addresses and has no name to screen, so nothing was bought. — intent skipped, nothing bought."
+    },
+    {
+      "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+      "status": "skipped",
+      "result": null,
+      "cost_usd": 0,
+      "reason": "Intent SOCIAL_BOT_DETECTION_GENERAL: required param \"account\" requires a social account or handle; the desk has only the contract address, so nothing was bought. — intent skipped, nothing bought."
+    }
+  ],
+  "cost_usd": 0,
+  "cost_line": "Purchased intelligence: $0.00 (0 paid Telegraph calls at $0.01 each; deterministic MintGuard checks free).",
+  "memo_hash": "0x9b499b887a4eba81f6065223dc4001202bf53a005d761d56953a5b76a1f41d1e",
+  "signer": "0xC2CcD790fDF5800E3285D9D7871fd999dDdF262a",
+  "signature": "0x25d93b623f63d716b97a2c5dcbacf4f51255395f31be4ac4fccb40e8b775a3dc3f2130918f421d76e7d81a1b5f5226a4b80d8935ab18b68f3b798f3c7aaac66e1c"
+}

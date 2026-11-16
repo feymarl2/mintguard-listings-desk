@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MintGuard Listings Desk — Telegraph Hackathon Season II</title>
+<meta name="description" content="Autonomous exchange listings desk: deterministic MintGuard checks plus purchased Telegraph intelligence, composed into a signed listing risk memo. Testnet only.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style type="text/tailwindcss">
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+:root {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --input: #3f3f46;
+  --primary: #fafaf9;
+  --primary-foreground: #18181b;
+  --ring: #e4e4e7;
+  --paper: #fafaf9;
+  --ink: #18181b;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.stamp {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  transform: rotate(4deg);
+  border-width: 3px;
+  border-style: solid;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body class="bg-background text-foreground min-h-screen antialiased">
+
+<!-- Top bar -->
+<header class="border-b border-border">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shrink-0">
+        <i data-lucide="shield-check" class="h-5 w-5"></i>
+      </span>
+      <div class="min-w-0">
+        <p class="font-semibold tracking-tight leading-none truncate">MintGuard Listings Desk</p>
+        <p class="text-xs text-muted-foreground mt-1 truncate">Telegraph Hackathon Season II &middot; Apps &amp; Agents &middot; Mission 01</p>
+      </div>
+    </div>
+    <div class="ml-auto flex items-center gap-2">
+      <span id="net-pill" class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground whitespace-nowrap">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        <span class="mono">Base Sepolia &middot; $0.01/call</span>
+      </span>
+      <button id="howto-open" type="button" class="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-input bg-card px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring active:scale-[0.98] transition">
+        <i data-lucide="circle-help" class="h-4 w-4"></i> How to use
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  <!-- Intro -->
+  <div class="max-w-2xl">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15]">A listing decision, bought and signed.</h1>
+    <p class="mt-3 text-base leading-relaxed text-muted-foreground">Paste a contract. The desk runs MintGuard&rsquo;s deterministic checks for free, buys intelligence from Telegraph miners, and composes a signed listing risk memo with a cost line and a full audit trail. Testnet only &mdash; no real money moves.</p>
+  </div>
+
+  <!-- Input card -->
+  <section class="mt-8 rounded-2xl border border-border bg-card p-4 sm:p-6" aria-label="Run a listing check">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+      <div class="flex-1 min-w-0">
+        <label for="address" class="block text-xs font-semibold uppercase tracking-[0.05em] text-muted-foreground">Contract address</label>
+        <input id="address" type="text" spellcheck="false" autocomplete="off" placeholder="0x&hellip;"
+          class="mono mt-2 h-11 w-full rounded-lg border border-input bg-background px-3 text-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">
+      </div>
+      <div class="sm:w-52 shrink-0">
+        <label for="chain" class="block text-xs font-semibold uppercase tracking-[0.05em] text-muted-foreground">Chain</label>
+        <select id="chain" class="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring">
+          <option value="base-sepolia" selected>Base Sepolia (84532)</option>
+          <option value="sepolia">Ethereum Sepolia (11155111)</option>
+        </select>
+      </div>
+      <button id="run" type="button" class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-ring active:scale-[0.98] transition disabled:opacity-50 disabled:pointer-events-none">
+        <i data-lucide="play" class="h-4 w-4"></i> Run listing check
+      </button>
+    </div>
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+      <span class="inline-flex items-center gap-1.5"><i data-lucide="receipt-text" class="h-3.5 w-3.5"></i> Up to 6 Telegraph intents &middot; $0.06 test USDC max per memo</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>Deterministic checks free</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>Try:</span>
+      <button type="button" data-demo="good" class="underline underline-offset-2 hover:text-foreground">known-good token</button>
+      <button type="button" data-demo="proxy" class="underline underline-offset-2 hover:text-foreground">proxy example</button>
+      <button type="button" data-demo="break" class="underline underline-offset-2 hover:text-foreground">break it</button>
+    </div>
+    <p id="form-error" class="hidden mt-3 text-sm text-red-400" role="alert"></p>
+  </section>
+
+  <!-- Progress -->
+  <section id="progress" class="hidden mt-6 rounded-2xl border border-border bg-card p-4 sm:p-6" aria-live="polite">
+    <div class="flex items-center gap-2.5">
+      <i data-lucide="loader-circle" class="h-5 w-5 animate-spin text-muted-foreground"></i>
+      <p class="font-medium">Running the check&hellip;</p>
+      <p id="progress-note" class="ml-auto text-sm text-muted-foreground">This takes 20&ndash;45 seconds.</p>
+    </div>
+    <ol id="progress-steps" class="mt-4 space-y-2 text-sm text-muted-foreground">
+      <li data-step="deterministic" class="flex items-center gap-2"><i data-lucide="circle" class="h-4 w-4"></i> Deterministic MintGuard checks (free)</li>
+      <li data-step="telegraph" class="flex items-center gap-2"><i data-lucide="circle" class="h-4 w-4"></i> Buying Telegraph intelligence ($0.01 per call)</li>
+      <li data-step="memo" class="flex items-center gap-2"><i data-lucide="circle" class="h-4 w-4"></i> Composing and signing the memo</li>
+    </ol>
+  </section>
+
+  <!-- Error -->
+  <section id="error-box" class="hidden mt-6 rounded-2xl border border-red-500/40 bg-red-500/5 p-4 sm:p-6" role="alert">
+    <div class="flex items-start gap-2.5">
+      <i data-lucide="triangle-alert" class="h-5 w-5 text-red-400 shrink-0 mt-0.5"></i>
+      <div class="min-w-0">
+        <p class="font-semibold text-red-300">The check could not run</p>
+        <p id="error-text" class="mt-1 text-sm leading-relaxed text-red-200/90 break-words"></p>
+        <div id="error-setup" class="hidden mt-3 text-sm leading-relaxed text-red-200/90"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Memo -->
+  <section id="memo" class="hidden mt-6" aria-live="polite">
+    <div class="rounded-2xl bg-paper text-ink shadow-2xl ring-1 ring-black/10 overflow-hidden">
+      <div class="relative p-5 sm:p-8">
+        <!-- Stamp -->
+        <div id="memo-stamp" class="stamp relative mb-3 inline-block sm:absolute sm:mb-0 sm:right-8 sm:top-8 rounded-md px-3 py-1.5 text-sm sm:text-base font-semibold uppercase pointer-events-none select-none"></div>
+
+        <p class="text-xs font-semibold uppercase tracking-[0.08em] text-zinc-500">Listing risk memo</p>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight sm:pr-44" id="memo-verdict-line">Verdict</h2>
+        <p class="mono mt-2 text-xs sm:text-sm text-zinc-600 break-all" id="memo-subline"></p>
+
+        <!-- Score -->
+        <div class="mt-6 max-w-md">
+          <div class="flex items-baseline justify-between text-sm">
+            <span class="font-medium text-zinc-700">Diligence score</span>
+            <span class="mono font-semibold" id="memo-score-text"></span>
+          </div>
+          <div class="mt-2 h-2 rounded-full bg-zinc-200 overflow-hidden">
+            <div id="memo-score-bar" class="h-full rounded-full transition-all" style="width:0%"></div>
+          </div>
+          <p class="mt-2 text-xs text-zinc-500">80&ndash;100 lists &middot; 50&ndash;79 lists with caution &middot; below 50 or a hard block rejects.</p>
+        </div>
+
+        <!-- Deterministic facts -->
+        <div class="mt-8">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.05em] text-zinc-500">Deterministic checks &mdash; free backbone</h3>
+          <dl id="memo-facts" class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-3"></dl>
+        </div>
+
+        <!-- Signals -->
+        <div class="mt-8">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.05em] text-zinc-500">Signals</h3>
+          <ul id="memo-signals" class="mt-3 space-y-2"></ul>
+          <p id="memo-no-signals" class="hidden mt-3 text-sm text-zinc-600">No risk signals. Every check passed clean.</p>
+        </div>
+
+        <!-- Evidence -->
+        <div class="mt-8">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.05em] text-zinc-500">Purchased intelligence &mdash; Telegraph evidence</h3>
+          <p class="mt-1 text-xs text-zinc-500">Each row is one paid call. Miner output is shown verbatim; raw or degraded answers are flagged, never hidden.</p>
+          <div id="memo-evidence" class="mt-3 space-y-3"></div>
+        </div>
+
+        <!-- Cost line -->
+        <div class="mt-8 border-t border-zinc-200 pt-4">
+          <p class="mono text-sm font-medium" id="memo-cost"></p>
+          <p class="mt-1 text-xs text-zinc-500">Cost line, per Mission 01. Test USDC only; no real money.</p>
+        </div>
+
+        <!-- Signature -->
+        <div class="mt-6 rounded-xl border border-zinc-200 bg-white p-4">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.05em] text-zinc-500">Signature</h3>
+          <dl class="mt-3 space-y-2 text-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+              <dt class="w-28 shrink-0 text-zinc-500">Memo hash</dt>
+              <dd class="mono text-xs sm:text-sm break-all flex items-center gap-2"><span id="memo-hash" class="break-all"></span><button type="button" class="copy-btn shrink-0" data-copy-target="memo-hash" aria-label="Copy memo hash"><i data-lucide="copy" class="h-4 w-4"></i></button></dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+              <dt class="w-28 shrink-0 text-zinc-500">Signer</dt>
+              <dd class="mono text-xs sm:text-sm break-all flex items-center gap-2"><span id="memo-signer" class="break-all"></span><button type="button" class="copy-btn shrink-0" data-copy-target="memo-signer" aria-label="Copy signer address"><i data-lucide="copy" class="h-4 w-4"></i></button></dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
+              <dt class="w-28 shrink-0 text-zinc-500">Signature</dt>
+              <dd class="mono text-xs sm:text-sm break-all flex items-start gap-2"><span id="memo-signature" class="break-all"></span><button type="button" class="copy-btn shrink-0" data-copy-target="memo-signature" aria-label="Copy signature"><i data-lucide="copy" class="h-4 w-4"></i></button></dd>
+            </div>
+          </dl>
+          <p class="mt-3 text-xs text-zinc-500">EIP-191 personal_sign of the memo hash. Recompute the hash from the memo JSON and recover the signer to verify. Memo JSON: <button type="button" id="download-memo" class="underline underline-offset-2 hover:text-zinc-800">download</button>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Empty state -->
+  <section id="empty" class="mt-6 rounded-2xl border border-dashed border-border p-8 sm:p-10 text-center">
+    <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-muted"><i data-lucide="file-search" class="h-5 w-5 text-muted-foreground"></i></span>
+    <p class="mt-4 font-medium">No memo yet</p>
+    <p class="mt-1 text-sm text-muted-foreground">Run a check above. The memo appears here, ready to inspect, break, and reproduce.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-border pt-6 pb-4 text-xs leading-relaxed text-muted-foreground">
+    <p><strong class="text-foreground font-medium">MintGuard Listings Desk.</strong> Built for Telegraph Hackathon Season II, Track: Apps &amp; Agents, Mission 01 (Exchange: the autonomous listings desk). The deterministic vetting core is reused own prior work (MintGuard, NEAR Hackathon 2026, MIT); the Telegraph adapter, memo composer, and this UI are new for H2. All Telegraph activity and transaction evidence comes from the H2 event period. Testnet only: Base Sepolia / Ethereum Sepolia, test USDC. Deterministic checks are read-only; the only spending is the $0.01-per-call x402 authorizations for Telegraph asks, capped per memo and per day.</p>
+    <p class="mt-3">Verify any call: <span class="mono break-all">GET https://devnode.telegraphprotocol.com/engine/v1/signal/{signal_hash}</span></p>
+  </footer>
+</main>
+
+<!-- How to use dialog -->
+<dialog id="howto" class="rounded-2xl border border-border bg-card text-card-foreground p-0 w-[min(92vw,560px)] shadow-2xl backdrop:bg-black/70">
+  <div class="p-5 sm:p-6">
+    <div class="flex items-start gap-3">
+      <h2 class="text-lg font-semibold tracking-tight flex-1">How to use</h2>
+      <button type="button" id="howto-close" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-input hover:bg-muted" aria-label="Close">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+    </div>
+    <ol class="mt-4 space-y-3 text-sm leading-relaxed list-decimal list-inside marker:text-muted-foreground">
+      <li><strong class="font-medium">Paste a contract address</strong> and pick its chain. Use the demo links to try a known-good token, a proxy, or an invalid input.</li>
+      <li><strong class="font-medium">Run the check.</strong> Free deterministic checks run first (verification, proxy, owner powers, pause state, token security). Then the desk buys Telegraph intelligence in parallel &mdash; typically the contract audit, a code review of the verified source, and wash-trading detection, at $0.01 test USDC each. Intents whose schemas need something the desk does not have (a person&rsquo;s name, a social handle, a mainnet chain) are skipped with the reason shown &mdash; never faked.</li>
+      <li><strong class="font-medium">Read the memo.</strong> The verdict stamp, the score, every signal, and every purchased answer with its miner, cost, receipt hash, and signal hash. Raw or degraded answers are flagged, never hidden.</li>
+      <li><strong class="font-medium">Verify it.</strong> Copy any signal hash and look it up at the node&rsquo;s signal endpoint. Download the memo JSON and re-derive its hash and signature offline.</li>
+    </ol>
+    <p class="mt-4 text-sm text-muted-foreground">Limits: 5 checks per hour per client, $1.00 test USDC per day across all visitors. A failed or refused call is never charged. The desk never touches mainnet.</p>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* All miner output is untrusted text: every value rendered into the DOM
+   goes through esc(). No innerHTML with unescaped data, ever. */
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shortHash = (h) => (typeof h === "string" && h.length > 18 ? h.slice(0, 10) + "…" + h.slice(-8) : h);
+
+const DEMOS = {
+  good: { address: "0x036CbD53842c5426634e7929541eC2318f3dCF7e", chain: "base-sepolia" },
+  proxy: { address: "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b", chain: "sepolia" },
+  break: { address: "not-an-address", chain: "base-sepolia" },
+};
+
+document.querySelectorAll("[data-demo]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const d = DEMOS[btn.dataset.demo];
+    $("address").value = d.address;
+    $("chain").value = d.chain;
+    $("address").focus();
+  });
+});
+
+const howto = $("howto");
+$("howto-open").addEventListener("click", () => { if (typeof howto.showModal === "function") howto.showModal(); });
+$("howto-close").addEventListener("click", () => howto.close());
+howto.addEventListener("click", (e) => { if (e.target === howto) howto.close(); });
+
+function setStep(name, state) {
+  const li = document.querySelector(`[data-step="${name}"]`);
+  if (!li) return;
+  const icon = li.querySelector("svg, i");
+  li.classList.toggle("text-foreground", state !== "pending");
+  li.classList.toggle("font-medium", state === "active");
+  if (icon) {
+    const name2 = state === "done" ? "check-circle-2" : state === "active" ? "loader-circle" : "circle";
+    const replacement = document.createElement("i");
+    replacement.setAttribute("data-lucide", name2);
+    replacement.className = "h-4 w-4" + (state === "active" ? " animate-spin" : "");
+    icon.replaceWith(replacement);
+  }
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function showSection(which) {
+  for (const id of ["progress", "error-box", "memo", "empty"]) $(id).classList.add("hidden");
+  if (which) $(which).classList.remove("hidden");
+}
+
+const VERDICT_UI = {
+  LIST: { label: "LIST", line: "List it.", stamp: "text-emerald-700 border-emerald-600 bg-emerald-50/60", bar: "bg-emerald-500" },
+  CAUTION: { label: "LIST WITH CAUTION", line: "List with caution.", stamp: "text-amber-700 border-amber-500 bg-amber-50/60", bar: "bg-amber-500" },
+  REJECT: { label: "REJECT", line: "Reject the listing.", stamp: "text-red-700 border-red-600 bg-red-50/60", bar: "bg-red-500" },
+};
+
+const SEVERITY_PILL = {
+  info: "bg-zinc-100 text-zinc-600 ring-zinc-200",
+  warn: "bg-amber-100 text-amber-800 ring-amber-200",
+  block: "bg-red-100 text-red-800 ring-red-200",
+};
+
+const STATUS_PILL = {
+  ok: "bg-emerald-100 text-emerald-800 ring-emerald-200",
+  degraded: "bg-amber-100 text-amber-800 ring-amber-200",
+  skipped: "bg-zinc-100 text-zinc-600 ring-zinc-200",
+  failed: "bg-red-100 text-red-800 ring-red-200",
+};
+
+function resultPreview(result) {
+  if (result === null || result === undefined) return "—";
+  if (typeof result === "string") return result.length > 600 ? result.slice(0, 600) + "…" : result;
+  try {
+    const s = JSON.stringify(result, null, 2);
+    return s.length > 900 ? s.slice(0, 900) + "\n…" : s;
+  } catch { return String(result); }
+}
+
+function renderMemo(memo) {
+  const ui = VERDICT_UI[memo.verdict] || VERDICT_UI.REJECT;
+  const stamp = $("memo-stamp");
+  stamp.textContent = ui.label;
+  stamp.className = "stamp relative mb-3 inline-block sm:absolute sm:mb-0 sm:right-8 sm:top-8 rounded-md px-3 py-1.5 text-sm sm:text-base font-semibold uppercase pointer-events-none select-none " + ui.stamp;
+  $("memo-verdict-line").textContent = ui.line;
+  $("memo-subline").textContent = memo.contract + " · " + memo.chain + " (chain " + memo.chain_id + ") · " + new Date(memo.created_at).toLocaleString();
+  $("memo-score-text").textContent = memo.score + " / 100";
+  const bar = $("memo-score-bar");
+  bar.style.width = memo.score + "%";
+  bar.className = "h-full rounded-full transition-all " + ui.bar;
+
+  const d = memo.deterministic || {};
+  const facts = [
+    ["Verified", d.verified ? (d.exact_match ? "Exact match" : "Partial match") : "Not verified"],
+    ["Contract", d.contract_name || "—"],
+    ["Proxy", d.is_proxy ? "Yes" : "No"],
+    ["Owner", d.owner ? shortHash(d.owner) : "None / renounced"],
+    ["Paused", d.paused === null || d.paused === undefined ? "Unknown" : d.paused ? "Yes" : "No"],
+    ["Total supply", d.total_supply === null || d.total_supply === undefined ? "—" : Number(d.total_supply).toLocaleString()],
+  ];
+  $("memo-facts").innerHTML = facts.map(([k, v]) =>
+    `<div class="rounded-lg border border-zinc-200 bg-white p-3"><dt class="text-xs text-zinc-500">${esc(k)}</dt><dd class="mono mt-1 text-sm font-medium break-all">${esc(v)}</dd></div>`).join("");
+
+  const signals = memo.signals || [];
+  $("memo-no-signals").classList.toggle("hidden", signals.length > 0);
+  $("memo-signals").innerHTML = signals.map((s) =>
+    `<li class="flex items-start gap-2.5 rounded-lg border border-zinc-200 bg-white px-3 py-2.5">
+      <span class="mt-0.5 inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset whitespace-nowrap ${SEVERITY_PILL[s.severity] || SEVERITY_PILL.info}">${esc(s.severity.toUpperCase())}</span>
+      <span class="text-sm leading-relaxed min-w-0"><span class="mono text-xs text-zinc-500">${esc(s.code)}</span> — ${esc(s.message)}
+      ${s.source === "telegraph" ? `<span class="text-zinc-500"> (via ${esc(s.intent || "Telegraph")})</span>` : ""}</span>
+    </li>`).join("");
+
+  $("memo-evidence").innerHTML = (memo.evidence || []).map((e, i) => {
+    const pill = STATUS_PILL[e.status] || STATUS_PILL.failed;
+    const signalLink = e.signal_hash
+      ? `<a class="underline underline-offset-2" target="_blank" rel="noopener" href="https://devnode.telegraphprotocol.com/engine/v1/signal/${esc(e.signal_hash)}">signal</a>`
+      : "";
+    return `<article class="rounded-xl border border-zinc-200 bg-white p-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <h4 class="mono text-sm font-semibold break-all">${esc(e.intent)}</h4>
+        <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset whitespace-nowrap ${pill}">${esc(e.status.toUpperCase())}</span>
+        <span class="ml-auto text-xs text-zinc-500">${e.miner_name ? esc(e.miner_name) + " · " : ""}${e.cost_usd > 0 ? "$" + Number(e.cost_usd).toFixed(2) : "$0.00"}${e.duration_ms ? " · " + e.duration_ms + " ms" : ""}</span>
+      </div>
+      ${e.reason ? `<p class="mt-2 text-sm text-zinc-600">${esc(e.reason)}</p>` : ""}
+      ${e.result !== null && e.result !== undefined ? `<pre class="mono mt-3 max-h-56 overflow-auto rounded-lg bg-zinc-50 border border-zinc-200 p-3 text-xs leading-relaxed whitespace-pre-wrap break-words">${esc(resultPreview(e.result))}</pre>` : ""}
+      ${e.field_status ? `<p class="mono mt-2 text-xs text-zinc-500 break-all">field_status: ${esc(JSON.stringify(e.field_status))}</p>` : ""}
+      <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
+        ${e.signal_hash ? `<span>signal_hash <span class="mono">${esc(shortHash(e.signal_hash))}</span> <button type="button" class="copy-value underline underline-offset-2" data-copy-value="${esc(e.signal_hash)}">copy</button> ${signalLink}</span>` : ""}
+        ${e.receipt_hash ? `<span>receipt_hash <span class="mono">${esc(shortHash(e.receipt_hash))}</span> <button type="button" class="copy-value underline underline-offset-2" data-copy-value="${esc(e.receipt_hash)}">copy</button></span>` : ""}
+        ${e.receipt && e.receipt.tx_hash ? `<span>tx <span class="mono">${esc(shortHash(e.receipt.tx_hash))}</span></span>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+
+  $("memo-cost").textContent = memo.cost_line;
+  $("memo-hash").textContent = memo.memo_hash;
+  $("memo-signer").textContent = memo.signer;
+  $("memo-signature").textContent = memo.signature || "—";
+
+  $("download-memo").onclick = () => {
+    const blob = new Blob([JSON.stringify(memo, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "listing-memo-" + memo.memo_id + ".json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  bindCopyButtons();
+  if (window.lucide) window.lucide.createIcons();
+  showSection("memo");
+  $("memo").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function bindCopyButtons() {
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.onclick = async () => {
+      const text = $(btn.dataset.copyTarget).textContent;
+      await copyText(text, btn);
+    };
+  });
+  document.querySelectorAll(".copy-value").forEach((btn) => {
+    btn.onclick = async () => { await copyText(btn.dataset.copyValue, btn); };
+  });
+}
+
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  const original = btn.innerHTML;
+  btn.innerHTML = '<i data-lucide="check" class="h-4 w-4"></i>';
+  if (window.lucide) window.lucide.createIcons();
+  setTimeout(() => { btn.innerHTML = original; if (window.lucide) window.lucide.createIcons(); }, 1200);
+}
+
+let lastMemo = null;
+
+$("run").addEventListener("click", async () => {
+  const address = $("address").value.trim();
+  const chain = $("chain").value;
+  const formError = $("form-error");
+  formError.classList.add("hidden");
+  if (!/^0x[0-9a-fA-F]{40}$/.test(address)) {
+    formError.textContent = "Enter a valid 0x address (40 hex characters). The break-it demo shows what the API does with a bad one.";
+    formError.classList.remove("hidden");
+    return;
+  }
+  const runBtn = $("run");
+  runBtn.disabled = true;
+  showSection("progress");
+  setStep("deterministic", "active");
+  setStep("telegraph", "pending");
+  setStep("memo", "pending");
+  // Progress is indicative: the API does deterministic first, then the
+  // parallel asks, then signing. Advance the steps on a timer so the
+  // wait reads honestly; the API response is the truth.
+  const t1 = setTimeout(() => { setStep("deterministic", "done"); setStep("telegraph", "active"); }, 6000);
+  const t2 = setTimeout(() => { setStep("telegraph", "done"); setStep("memo", "active"); }, 26000);
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 90000);
+    const res = await fetch("/api/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ address, chain }),
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(body.error || ("Request failed: HTTP " + res.status)), { setup: body.setup });
+    lastMemo = body;
+    renderMemo(body);
+  } catch (err) {
+    $("error-text").textContent = err.name === "AbortError"
+      ? "The request timed out after 90 seconds. The node or an RPC was slow — no memo was produced. Try again."
+      : (err.message || "Unknown error.");
+    const setup = $("error-setup");
+    if (err.setup && Array.isArray(err.setup)) {
+      setup.innerHTML = "<p class=\"font-medium\">Setup needed:</p><ul class=\"mt-1 list-disc list-inside\">" + err.setup.map((s) => "<li>" + esc(s) + "</li>").join("") + "</ul>";
+      setup.classList.remove("hidden");
+    } else {
+      setup.classList.add("hidden");
+    }
+    showSection("error-box");
+  } finally {
+    clearTimeout(t1); clearTimeout(t2);
+    runBtn.disabled = false;
+  }
+});
+
+if (window.lucide) window.lucide.createIcons();
+</script>
+</body>
+</html>

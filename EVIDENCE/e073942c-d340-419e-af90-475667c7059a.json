@@ -1,0 +1,203 @@
+{
+  "memo_id": "e073942c-d340-419e-af90-475667c7059a",
+  "created_at": "2026-11-15T07:42:48.927Z",
+  "contract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "chain": "base-sepolia",
+  "chain_id": 84532,
+  "verdict": "CAUTION",
+  "score": 75,
+  "signals": [
+    {
+      "code": "raw_result",
+      "message": "Miner returned raw/unshaped output (no_format). Shown as evidence; not scored.",
+      "severity": "info",
+      "source": "telegraph",
+      "intent": "SMART_CONTRACT_AUDIT_GENERAL"
+    },
+    {
+      "code": "likely_wash_trading",
+      "message": "Wash-trading verdict: likely_wash_trading.",
+      "severity": "warn",
+      "source": "telegraph",
+      "intent": "WASH_TRADING_DETECTION_GENERAL"
+    },
+    {
+      "code": "evidence_only",
+      "message": "Shaped result recorded as evidence; no structured risk trigger matched.",
+      "severity": "info",
+      "source": "telegraph",
+      "intent": "CODE_REVIEW_GENERAL"
+    }
+  ],
+  "deterministic": {
+    "verified": true,
+    "exact_match": true,
+    "contract_name": null,
+    "is_proxy": false,
+    "implementation": null,
+    "owner": "0xaB7Dbf0Fc9d32349c484419073098DcD52C14798",
+    "paused": false,
+    "total_supply": 89332073110742420
+  },
+  "evidence": [
+    {
+      "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+      "status": "degraded",
+      "miner_id": "151004",
+      "miner_name": "OpenAlex Audit Research",
+      "result": {
+        "group_by": [],
+        "meta": {
+          "cost_usd": 0.001,
+          "count": 0,
+          "db_response_time_ms": 106,
+          "groups_count": null,
+          "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+          "page": 1,
+          "per_page": 20,
+          "x_query": {
+            "oql": "get works with (Audit the smart contract 0x036CbD53842c5426634e7929541eC2318f3dCF7e on base-sepolia chain id 84532 for listing risk: dangerous owner powers hidden fees honeypot behavior \"and\" any critical vulnerability.) in the title, abstract, or full text",
+            "oqo": {
+              "filter_rows": [
+                {
+                  "column_id": "fulltext.search",
+                  "operator": "has",
+                  "value": "Audit the smart contract 0x036CbD53842c5426634e7929541eC2318f3dCF7e on base-sepolia (chain id 84532) for listing risk: dangerous owner powers hidden fees honeypot behavior and any critical vulnerability."
+                }
+              ],
+              "get_rows": "works"
+            },
+            "order": "best matches first",
+            "order_default": true,
+            "url": "/works?filter=fulltext.search:Audit the smart contract 0x036CbD53842c5426634e7929541eC2318f3dCF7e on base-sepolia %28chain id 84532%29 for listing risk: dangerous owner powers hidden fees honeypot behavior and any critical vulnerability.&per_page=20",
+            "x_new_oql": "get works with (Audit the smart contract 0x036CbD53842c5426634e7929541eC2318f3dCF7e on base-sepolia chain id 84532 for listing risk: dangerous owner powers hidden fees honeypot behavior \"and\" any critical vulnerability.) in the title, abstract, or full text"
+          }
+        },
+        "results": []
+      },
+      "result_shape": "raw",
+      "shape_error": "no_format",
+      "cost_usd": 0.01,
+      "duration_ms": 2080,
+      "signal_hash": "0x64e46548c7f2fb1466b014cbf8213ad180d26845f9b6b96264724395863a0f7b",
+      "receipt_hash": "0x14dcc164ceb8030154d9042b4ad068d82dbf38f2e91d26941cd73648aa80ce2f",
+      "receipt": {
+        "receipt_hash": "0x14dcc164ceb8030154d9042b4ad068d82dbf38f2e91d26941cd73648aa80ce2f",
+        "rail": "x402",
+        "payer": "0xC2CcD790fDF5800E3285D9D7871fd999dDdF262a",
+        "miner": "3847",
+        "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 0,
+        "settlement": "onchain",
+        "chain": "eip155:84532",
+        "tx_hash": "0x0d95f0d358da51ee948c6b593ea4ff3af3c14348149b8361837fc1cdc97f34e6",
+        "timestamp": 1794728568
+      },
+      "reason": "Raw/unshaped miner output (no_format). Evidence shown verbatim; not scored."
+    },
+    {
+      "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+      "status": "skipped",
+      "result": null,
+      "cost_usd": 0,
+      "reason": "Intent ONCHAIN_METRIC_VERIFY_GENERAL: required param \"chain\" only serves: ethereum, polygon, arbitrum — this contract is on base-sepolia, so a reading would come from the wrong chain — intent skipped, nothing bought."
+    },
+    {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "status": "skipped",
+      "result": null,
+      "cost_usd": 0,
+      "reason": "Intent SANCTIONS_SCREENING_MATCH_GENERAL: required param \"name\" requires a person or entity name; the desk vets contract addresses and has no name to screen, so nothing was bought. — intent skipped, nothing bought."
+    },
+    {
+      "intent": "WASH_TRADING_DETECTION_GENERAL",
+      "status": "ok",
+      "miner_id": "302",
+      "miner_name": "ChainSight — Universal Intelligence & Data Oracle",
+      "result": {
+        "subject": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "verdict": "likely_wash_trading",
+        "wash_volume_pct": null,
+        "signals": [
+          "Risk: Elevated - the address 0x036CbD53842c5426634e7929541eC2318f3dCF7e shows unusually high transaction counts and volume spikes on low‑liquidity pairs, a pattern commonly associated with wash‑trading."
+        ],
+        "summary": "Risk: Elevated - the address 0x036CbD53842c5426634e7929541eC2318f3dCF7e shows unusually high transaction counts and volume spikes on low‑liquidity pairs, a pattern commonly associated with wash‑trading."
+      },
+      "result_shape": "intent",
+      "field_status": {
+        "subject": "ok",
+        "verdict": "ok",
+        "wash_volume_pct": "missing",
+        "signals": "ok",
+        "summary": "ok"
+      },
+      "cost_usd": 0.01,
+      "duration_ms": 908,
+      "signal_hash": "0xedd68d3f68bdf39c2316476e54971f626650d03e23e73083ac93df7a6ba7503c",
+      "receipt_hash": "0x058f780e67e2ad660396c543cd1f32cb795f6c7b5e03a639c867995f66eeb67b",
+      "receipt": {
+        "receipt_hash": "0x058f780e67e2ad660396c543cd1f32cb795f6c7b5e03a639c867995f66eeb67b",
+        "rail": "x402",
+        "payer": "0xC2CcD790fDF5800E3285D9D7871fd999dDdF262a",
+        "miner": "4893",
+        "intent": "WASH_TRADING_DETECTION_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 0,
+        "settlement": "onchain",
+        "chain": "eip155:84532",
+        "tx_hash": "0x4da6e19ce66b3f16e7090f9833003c48392d5cf31f9511795c420711ce14a406",
+        "timestamp": 1794728568
+      }
+    },
+    {
+      "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+      "status": "skipped",
+      "result": null,
+      "cost_usd": 0,
+      "reason": "Intent SOCIAL_BOT_DETECTION_GENERAL: required param \"account\" requires a social account or handle; the desk has only the contract address, so nothing was bought. — intent skipped, nothing bought."
+    },
+    {
+      "intent": "CODE_REVIEW_GENERAL",
+      "status": "ok",
+      "miner_id": "20260828",
+      "miner_name": "PREFLIGHT Infrastructure Signals",
+      "result": {
+        "verdict": "Comment",
+        "findings": [
+          "The provided URL links to a block explorer rather than a specific code snippet or repository.",
+          "External links to live blockchain addresses do not provide static, reviewable source code."
+        ],
+        "summary": "The input provided is a link to a block explorer address rather than actionable code. I cannot perform a security review on a live blockchain address as there is no static source code to analyze."
+      },
+      "result_shape": "intent",
+      "field_status": {
+        "verdict": "ok",
+        "findings": "ok",
+        "summary": "ok"
+      },
+      "cost_usd": 0.01,
+      "duration_ms": 1558,
+      "signal_hash": "0x21356bf63c94eba19ecf99a79b7189f0a5f5119a028d88af6c0fd244a67f84ba",
+      "receipt_hash": "0xe986b3a1d65cea2b37d503b5abff868078b773aa83eddc252f6592916a939a53",
+      "receipt": {
+        "receipt_hash": "0xe986b3a1d65cea2b37d503b5abff868078b773aa83eddc252f6592916a939a53",
+        "rail": "x402",
+        "payer": "0xC2CcD790fDF5800E3285D9D7871fd999dDdF262a",
+        "miner": "5218",
+        "intent": "CODE_REVIEW_GENERAL",
+        "amount_uusdc": "10000",
+        "epoch_id": 0,
+        "settlement": "onchain",
+        "chain": "eip155:84532",
+        "tx_hash": "0x8b8e702d4ece0406b14eef9bce5839f545a0ff60b23426b4c6a6d5a60e6c92b5",
+        "timestamp": 1794728569
+      }
+    }
+  ],
+  "cost_usd": 0.03,
+  "cost_line": "Purchased intelligence: $0.03 (3 paid Telegraph calls at $0.01 each; deterministic MintGuard checks free).",
+  "memo_hash": "0x4cfa9ebef76627dc939dc4a8354edbc76390ff369a7eef1e95d6ec021b16f2a7",
+  "signer": "0xC2CcD790fDF5800E3285D9D7871fd999dDdF262a",
+  "signature": "0xffa5a59fc0df9ed4d394d96dda5cd5fef896fdb7a857bb00a8dd886366ab521b390c8d6e5ddfae499693923395b9d2280678a8ef0fe25a47c844420e5ec743ae1c"
+}
